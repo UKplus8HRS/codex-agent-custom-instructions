@@ -1,14 +1,26 @@
 # Codex Agent Custom Instructions
 
-一份适合放进 Codex / Claude Code / 其他 coding agent 个性化指令里的精简行为约束。
+[English](./README.en.md) | 中文
 
-核心目标不是把规则写长，而是把 agent 最容易失败的地方写清楚：不要静默假设、不要过度设计、不要乱改旁边代码、不要跳过验证、实现前先找复用路径。
+一份面向 Codex、Claude Code 和其他 coding agent 的精简自定义指令清单。
 
-## 直接使用
+这不是一份“越长越好”的提示词模板，而是一组针对真实失败模式的行为约束：先澄清假设，少写不必要代码，只改需要改的地方，按成功标准迭代，失败和不确定性要明确说出来，写新代码前先找复用路径。
 
-把 [codex-agent-custom-instructions.md](./codex-agent-custom-instructions.md) 里的 14 条复制到 Codex 的自定义指令、项目级 `AGENTS.md`、`CLAUDE.md` 或类似配置文件里即可。
+## 为什么需要这份清单
 
-建议按项目实际失败模式删减。对 agent 来说，6 条真正会用到的规则，通常比 20 条泛泛而谈的规则更有效。
+很多 agent 配置会越写越长，最后变成愿望清单。问题是，规则太多会消耗上下文，也会让模型“知道规则存在”，但实际执行时抓不住重点。
+
+这份清单的原则是：
+
+- 只保留高频、可执行、能减少错误率的规则。
+- 每条规则都对应一个常见失败模式。
+- 语言尽量短，方便直接复制到 Codex 自定义指令、`AGENTS.md`、`CLAUDE.md` 或团队规范里。
+
+## 快速使用
+
+直接复制 [codex-agent-custom-instructions.md](./codex-agent-custom-instructions.md) 里的 14 条规则。
+
+建议根据自己的项目删减，而不是整份照搬。对 coding agent 来说，6 条真正匹配当前项目失败模式的规则，通常比 20 条泛泛而谈的规则更有效。
 
 ## 14 条规则
 
@@ -29,18 +41,19 @@
 
 ## 来源与改写说明
 
-- 第 1-4 条来自 Andrej Karpathy 风格的 coding agent 行为约束，常见表述包括先思考再编码、保持简单、只做必要修改、按目标迭代。这里保留了小红书笔记里的中英标题与中文解释。
-- 第 5-12 条整理自小红书笔记《Codex个性化指令设置（冷知识）》中的配图内容，并做了适合 `AGENTS.md` / `CLAUDE.md` / Codex 自定义指令的文字化改写。
+- 第 1-4 条来自 Andrej Karpathy 风格的 coding agent 行为约束，常见表述包括先思考再编码、保持简单、只做必要修改、按目标迭代。
+- 第 5-12 条整理自小红书笔记《Codex个性化指令设置（冷知识）》中的配图内容，并做了适合自定义指令文件的文字化改写。
 - 第 13-14 条是新增工程实践规则：实现前先找当前代码库复用路径；通用能力先查 GitHub 开源实现，避免没调查就从零造轮子。
 
-原始参考链接见 [SOURCES.md](./SOURCES.md)。
+更完整的来源说明见 [SOURCES.md](./SOURCES.md)。
 
-## 适合什么场景
+## 适合放在哪里
 
-- Codex / Claude Code 的个人级自定义指令
-- 项目级 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`
-- 团队内部 coding agent 工作流约束
-- 代码生成任务、重构任务、debug session 的行为边界
+- Codex 的个人级自定义指令
+- Claude Code 的 `CLAUDE.md`
+- Codex CLI / coding agent 的 `AGENTS.md`
+- Gemini CLI 的 `GEMINI.md`
+- 团队内部 coding agent 工作流规范
 
 ## License
 
