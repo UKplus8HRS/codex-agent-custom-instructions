@@ -22,12 +22,13 @@ This repository is a rewritten and curated checklist for personal coding-agent i
    - Link: <https://www.xiaohongshu.com/discovery/item/6a3a449b00000000110100ef?source=webshare&xhsshare=pc_web&xsec_token=ABmg9gbk5K9Is16Ch5OPdV8-vtv__-xdJ5DtHrUaaGRS8=&xsec_source=pc_share>
    - Accessed: 2026-06-28
 
-3. **Rules 13-14**
+3. **Rules 13-15**
 
    Added as project-specific engineering rules:
 
    - Check the current codebase for reusable modules, functions, components, scripts, tests, or established patterns before writing new code.
    - For generic capabilities, quickly check GitHub for mature open-source implementations before building from scratch.
+   - For tool or workflow solution requests, search GitHub for mature, high-star, actively maintained, license-compatible projects before deciding whether to build or adapt a solution.
 
 ## Attribution Boundary
 
